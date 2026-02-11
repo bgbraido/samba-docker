@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  samba:
+    image: dperson/samba
+    ports:
+      - "445:445"
+    environment:
+      - SHARE=TestShare;/share;yes;no;no;all;admin
+      - USER=admin;testpass123
+    volumes:
+      - ./samba-data:/share
